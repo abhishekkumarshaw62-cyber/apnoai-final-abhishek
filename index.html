@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Tails Pet Clinic</title>
+  <style>
+    :root {
+      --brand: #55ca55;
+      --brand-dark: #1a6834;
+      --ink: #000000;
+      --paper: #FFFFFF;
+      --muted: #08140d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid #e7e5e4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      z-index: 10;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--brand-dark);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--brand);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .hero {
+      padding: 70px 6%;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #fff;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+      animation: rise .7s ease both;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 26px;
+      font-size: 17px;
+      opacity: .95;
+      animation: rise .7s ease .15s both;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #fff;
+      color: var(--brand-dark);
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      animation: rise .7s ease .3s both;
+    }
+
+    section {
+      padding: 60px 6%;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: var(--brand-dark);
+    }
+
+    .sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .08);
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn-small {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quote {
+      background: #fff;
+      border-left: 4px solid var(--brand);
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .quote b {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: #fff;
+      border: 1px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .whats-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 54px;
+      height: 54px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+      z-index: 20;
+      transition: transform .2s;
+    }
+
+    .whats-float:hover {
+      transform: scale(1.1);
+    }
+
+    footer {
+      background: var(--ink);
+      color: #d6d3d1;
+      padding: 34px 6%;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #fdba74;
+    }
+
+    @media(max-width:640px) {
+      nav ul {
+        gap: 12px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      #appointment {
+        background: #f5faf6;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      #appointment h2 {
+        color: #3F8F5B;
+        margin-bottom: 12px;
+      }
+
+      #appointment form {
+        max-width: 550px;
+        margin: 25px auto 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      #appointment input,
+      #appointment textarea {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #d5e2d8;
+        border-radius: 8px;
+        font-size: 15px;
+        box-sizing: border-box;
+      }
+
+      #appointment textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      #appointment button {
+        background: #4F9D69;
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .about-title {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #3F8F5B;
+  margin-bottom: 12px;
+}
+
+.about-title span {
+  color: #4F9D69;
+}
+
+.about-text {
+  max-width: 750px;
+  margin: 20px auto;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #333333;
+  text-align: center;
+}
+
+.about-text strong {
+  color: #3F8F5B;
+  font-weight: 700;
+}
+
+.about-text .highlight {
+  color: #3F8F5B;
+  font-weight: 700;
+}
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+
+    <div class="logo">Happy Tails Pet Clinic</div>
+    <ul>
+      <img src="https://tse4.mm.bing.net/th?id=OIF.7qohX6XY%2bgYfvRdksb4qJA&r=0&pid=Api&h=220&P=0" height="30">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+
+    <h1>Happy Tails Pet Clinic.</h1>
+    <p>"Where Every Tails Find Loving Care."</p>
+    <a class="btn" href="#" onclick="showAppointment (); return false;">Make Appointment</a>
+  </header>
+
+
+
+  <section id="about">
+
+    <h2 class="about-title">About <span>Us</span></h2>
+    <img src="https://www.carecredit.com/sites/cc/image/vet_clinic_vs_animal_hospital.jpg" height="300">
+
+    <p class="sub">Why people keep coming back.</p>
+
+    <p class="about-text">
+      At <strong>Happy Tails Pet Clinic</strong>, we believe pets are family, not just companions.
+      <br><br>
+      Every wag, every purr, and every little heartbeat deserves
+      <span class="highlight">love, care, and protection.</span>
+      <br><br>
+      With compassion and dedication, we're here to make every moment of their lives healthier and happier.
+    </p>
+
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <p class="sub">Four things we are famous for.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Emergency Care</h3>
+        <p>Prompt and compassionate care when your beloved pets need urgent medical attention.</p>
+      </div>
+      <div class="card">
+        <h3>Surgery</h3>
+        <p>Safe and professional surgical care focused on your pets health and recovery.</p>
+      </div>
+      <div class="card">
+        <h3>Dental care</h3>
+        <p>Keeping the little smiles healthy with gentle dental checkups and treatment.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Puppy & Kitten Wellness Packages</h3>
+        <p>Complete early life care,vaccinations,and health checkups for a happy,health start.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>What Customers Say</h2>
+    <p class="sub">Real words from real regulars.</p>
+    <div class="quote">"Such a lovely place! My dog felt comfortable,and the doctors were friendly. Definitely coming
+      back!"<b>— Priya, regular since
+        2020</b></div>
+    <div class="quote">"Had a wonderful experience here! They treated my little cat like family.Really happy with their
+      care and kindness!."<b>—
+        Ritika,regular since 2023</b></div>
+  </section>
+  <section id="appointment" style="display: none;">
+
+
+    <div class="container">
+      <h2>Make an Appointment</h2>
+      <p>Book a visit for your beloved pet.</p>
+
+      <form action="https://formsubmit.co/abhi203330@gmail.com" method="POST">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+
+        <input type="email" name="email" placeholder="Your Email" required>
+
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+        <input type="text" name="pet_name" placeholder="Pet's Name" required>
+
+        <textarea name="message" placeholder="Tell us about your pet and preferred appointment time"
+          required></textarea>
+
+        <input type="hidden" name="_subject" value="New Pet Appointment Request">
+
+        <button type="submit">Book Appointment</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p class="sub">Three ways to reach us — pick what suits you.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>WhatsApp</h3>
+        <p>Fastest reply for better support.</p><a class="btn-small" href="https://wa.me/917439995226">Chat on
+          WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Call Us</h3>
+        <p>Direct line, 8 AM to 10 PM, all days.</p><a class="btn-small" href="tel:+917439995226">Call Now</a>
+      </div>
+      <div class="card">
+        <h3>Visit Us</h3>
+        <p>16 Manikpir Road,KOLKATA. Walk-ins always welcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <a class="whats-float" href="https://wa.me/917439995226" target="_blank" rel="noopener" title="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <footer>
+    <p>© 2026 Happy Tails Pet Clinic · 16 Manikpir Road , KOLKATA · +91 74399 95226</p>
+    <!-- STUDENT BRANDING LINE — uncomment karo aur apna naam + access key daalo (Showcase priority + 5 XP):
+  <p style="margin-top:8px;font-size:12px">Crafted by <b>[Your Name]</b> · ApnoAI Web Development Intern, October 2026 · <a href="https://apnoai.com">apnoai.com</a> · Verify: apnoai.com/verify?id=[YOUR-ACCESS-KEY]</p>
+  -->
+  </footer>
+  <script>
+    function showAppointment() {
+      const form = document.getElementById("appointment");
+      form.style.display = "block";
+      form.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+
+</body>
+
+</html>
